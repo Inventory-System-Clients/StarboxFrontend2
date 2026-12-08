@@ -12,6 +12,9 @@ const normalizar = (texto) =>
     .toLowerCase();
 
 export const lojaTemEstoqueHabilitado = (loja) => {
+  // Loja que usa o estoque de outra (ex.: Mall 161 usa o do Shopping Catuai)
+  // não tem estoque próprio para listar.
+  if (loja?.lojaEstoqueId) return false;
   const texto = normalizar(`${loja?.nome || ""} ${loja?.endereco || ""}`);
   return TERMOS_LOJAS_COM_ESTOQUE.some((termo) => texto.includes(termo));
 };
